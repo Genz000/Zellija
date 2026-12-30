@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>shot</title><style>body{margin:0;background:#222}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script src="../geometry.js"></script><script src="../tiles.js"></script><script src="../patterns.js"></script>
+<script>
+const q=new URLSearchParams(location.search),i=+(q.get('p')||0),t=Tiles.create(c,{keep:true}),W=innerWidth*2,H=innerHeight*2;
+const p=PATTERNS[i],full=expand(p),tilt=(+q.get('tilt')||0)*Math.PI/180,flip=q.get('back')?Math.PI:0;
+if(q.get('gloss'))full.gloss=+q.get('gloss');
+t.glaze(full);const cx=Math.cos(tilt),sx=Math.sin(tilt),cy=Math.cos(flip),sy=Math.sin(flip);
+const units=+(q.get('u')||12),ppu=H/units,eye=units*(tilt?1.6:2.6);
+const turn=[cy,0,-sy, sy*sx,cx,cy*sx, sy*cx,-sx,cy*cx];
+const g=Geometry.get(p.tiling);
+const vy=Math.sin(tilt),vz=Math.cos(tilt);
+const sun=[+(q.get('sx')||-2.5),-9*vy/vz*0 + +(q.get('sy')||-3) - (tilt?9*vy/vz:0)];
+t.draw({width:W,height:H,ppu,eye,turn:new Float32Array(turn),pan:[g.w/2,g.h/2],sun,squeeze:tilt?vz:1},full);
+document.title='ok '+(t.gl.getError());
+</script>

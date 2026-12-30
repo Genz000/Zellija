@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Zellija</title>
+<meta name="claude:search" content="A drawing tool for Moroccan zellij. Turn a photo or drawing into tiles, draw freely on a grid of squares or triangles like pixel art, or glaze the pieces of a geometric pattern on a flat drawing and see them straight away as a wall of shiny, hand-cut ceramic tiles. Turn the wall to an angle or over to its clay back, move the light, change joints, shine and cutting, and save the pattern or a picture. Opens with an eight-point star table in cobalt, white and ochre. Also called a mosaic, tile or Islamic geometric pattern maker.">
+<meta name="description" content="Draw with glazed Moroccan zellij tiles: ready patterns, free grids of squares and triangles, or your own image turned into a mosaic.">
+<meta property="og:type" content="website"><meta property="og:title" content="Zellija"><meta property="og:description" content="Draw with glazed Moroccan zellij tiles, or turn an image into a mosaic.">
+<meta property="og:url" content="https://genz000.github.io/Zellija/"><meta property="og:image" content="https://genz000.github.io/Zellija/og-zellija.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zellija"><meta name="twitter:image" content="https://genz000.github.io/Zellija/og-zellija.jpg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+ <svg class="logo" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-7.4-7.4H7.4V7.4H-7.4ZM0-10.5 10.5 0 0 10.5-10.5 0Z"/></svg><b class="brand">Zellija</b>
+ <button id="files" class="ico" title="File" aria-haspopup="menu" data-i="menu"></button>
+ <button id="name" class="btn plain" title="Rename pattern"><span></span></button>
+ <button id="patterns" class="btn" aria-haspopup="dialog"><span>Patterns</span><i data-i="down"></i></button>
+ <button id="import" class="btn" title="Turn an image into tiles" aria-label="Import image" aria-haspopup="dialog"><i data-i="image"></i><span>Import image</span></button>
+ <button id="undo" class="ico" title="Undo (⌘/Ctrl Z)" data-i="undo"></button><button id="redo" class="ico" title="Redo (⌘/Ctrl Shift Z)" data-i="redo"></button>
+ <span class="grow"></span>
+ <span id="kept" class="note"></span>
+ <button id="export" class="btn" aria-haspopup="menu"><span>Export</span><i data-i="down"></i></button>
+ <button id="save" class="btn dark" title="Save pattern as a file (⌘/Ctrl S)">Save<span class="wide">pattern</span></button>
+</header>
+<main>
+ <section id="left" aria-label="Drawing">
+  <div class="bar"><h2>Drawing</h2><button id="repeat" class="btn plain num" title="Size of the repeat" aria-haspopup="dialog"></button><span class="grow"></span><button id="count" class="btn plain num" title="Pieces to cut" aria-haspopup="dialog"></button></div>
+  <div class="pane" id="stage"><canvas id="chart" tabindex="0" role="application" aria-label="Drawing of the repeat. Arrow keys move between pieces, Space glazes one, number keys change glaze."></canvas></div>
+ </section>
+ <section id="right" aria-label="Tiled wall">
+  <div class="bar"><div class="seg" role="group" aria-label="View"><button id="front" aria-pressed="true" title="Face on (1 finger or mouse glazes)">Front</button><button id="angle" aria-pressed="false" title="Seen at an angle (V)">Angle</button><button id="back" aria-pressed="false" title="The clay side (T)">Back</button></div><span class="grow"></span>
+   <button id="light" class="ico" title="Let the light drift (L)" aria-pressed="true" data-i="light"></button><hr>
+   <button id="minus" class="ico" title="Zoom out" data-i="minus"></button><button id="scale" class="btn plain num" title="Reset zoom and position">100%</button><button id="plus" class="ico" title="Zoom in" data-i="plus"></button>
+   <button id="full" class="ico" title="Wall only" aria-pressed="false" data-i="full"></button></div>
+  <div class="pane" id="wall"><canvas id="tiles" tabindex="0" role="application" aria-label="Tiled wall. Click a piece to glaze it. Scroll, or hold Space and drag, to move. Plus and minus zoom."></canvas><canvas id="marks" aria-hidden="true"></canvas><p id="nogl" hidden>This browser cannot show the glazed wall (WebGL 2 is off). The drawing still works.</p></div>
+ </section>
+</main>
+<footer>
+ <div class="group" role="group" aria-label="Tools"><button id="brush" class="ico" title="Glaze a piece (B)" aria-pressed="true" data-i="brush"></button><button id="alike" class="ico" title="Glaze all pieces of this kind (A)" aria-pressed="false" data-i="alike"></button><button id="pick" class="ico" title="Pick up a glaze (I)" aria-pressed="false" data-i="pick"></button></div><hr>
+ <div class="group" role="group" aria-label="Symmetry"><button id="mx" class="ico" title="Mirror left and right (X)" aria-pressed="false" data-i="mx"></button><button id="my" class="ico" title="Mirror top and bottom (Y)" aria-pressed="false" data-i="my"></button><button id="mr" class="ico" title="Repeat on four sides (R)" aria-pressed="false" data-i="mr"></button></div><hr class="tail">
+ <div id="tray" role="radiogroup" aria-label="Glaze"></div>
+ <button id="making" class="btn" title="Joints, shine and cutting" aria-haspopup="dialog"><i data-i="sliders"></i><span>Finish</span></button>
+</footer>
+<div id="pop" class="pop" hidden></div>
+<dialog id="modal"><form method="dialog"><h2></h2><div id="fields"></div><div class="row"><span class="grow"></span><button type="button" class="btn plain" id="cancel">Cancel</button><button class="btn dark" id="apply">Apply</button></div></form></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden><input type="file" id="photo" accept="image/*" hidden>
+<div id="toast" role="status" hidden></div>
+<script src="geometry.js"></script><script src="tiles.js"></script><script src="patterns.js"></script><script src="image.js"></script><script src="app.js"></script>
+</body></html>
